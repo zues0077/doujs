@@ -134,8 +134,19 @@ try {
 add('P1', '产物在 vm2 下加载无异常', !loadErr, loadErr || 'LOAD_OK')
 
 const sources = inited && inited.sources && typeof inited.sources === 'object' ? Object.keys(inited.sources) : []
-add('P2', 'lx.send(inited) 且声明 5 个平台', !!inited && sources.length === 5,
-    inited ? `${sources.length} 平台：${sources.join(',')}` : '未收到 inited')
+// P2 判据：确认加载期真的上报了平台，且每个平台结构完整。
+// 平台数**不能写死**：上游 9.3.0 接入第 6 个平台 Audius(au)，写死 5 会让
+// G9 在锚点全过、其余门禁全绿时误报 GATE_FAILED（2026-12 Issue #9，连续失败 13 天）。
+// 服务端按 inited.sources 的动态键集消费平台，新增平台是正常迭代，不是兼容性回退。
+// 因此这里只守「至少 1 个平台 + 每个平台有 actions/qualitys/type」这条语义底线，
+// 不再用常量锁定数量（同用户一贯要求：不硬编码上游会变的清单）。
+const malformed = sources.filter(k => {
+  const s = inited && inited.sources && inited.sources[k]
+  return !s || !Array.isArray(s.actions) || !Array.isArray(s.qualitys) || typeof s.type !== 'string'
+})
+add('P2', 'lx.send(inited) 且各平台声明结构完整',
+    !!inited && sources.length >= 1 && malformed.length === 0,
+    inited ? `${sources.length} 平台：${sources.join(',')}${malformed.length ? '；结构异常：' + malformed.join(',') : ''}` : '未收到 inited')
 
 add('P3', '注册 lx.on(request) 处理器', !!requestHandler,
     requestHandler ? 'handler 已注册' : '未注册（script 可能加载中途抛错）')
