@@ -31,3 +31,4 @@
 {"at":"2026-12-05T11:54:43Z","status":"GATE_FAILED","code":3,"blob":"41f4497674b0","up_ver":"9.3.3","ver":"9.3.3-r1","prod":"25eefe9f2fbc","gates":"6/7","obf_gates":"0/0","fail":["G9 vm2 加载验收（明文）"],"drifts":0,"run":"42","dry":false}
 {"at":"2026-12-06T11:51:28Z","status":"GATE_FAILED","code":3,"blob":"41f4497674b0","up_ver":"9.3.3","ver":"9.3.3-r1","prod":"25eefe9f2fbc","gates":"6/7","obf_gates":"0/0","fail":["G9 vm2 加载验收（明文）"],"drifts":0,"run":"43","dry":false}
 {"at":"2026-12-06T13:31:00Z","status":"BUILD_OK","code":0,"blob":"41f4497674b0","up_ver":"9.3.3","ver":"9.3.3-r1","prod":"45979dda9040","gates":"7/7","obf_gates":"9/9","fail":[],"drifts":0,"run":"44","dry":false}
+{"at":"2026-12-07T13:20:00Z","status":"NO_CHANGE","code":0,"blob":"41f4497674b0","up_ver":"","ver":"","prod":"","gates":"0/0","obf_gates":"0/0","fail":[],"drifts":0,"run":"45","dry":false}
