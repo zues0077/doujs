@@ -1,19 +1,19 @@
 {
   "status": "BUILD_OK",
-  "run_at": "2026-12-11 02:06:42 +0800",
+  "run_at": "2026-12-18 17:33:26 +0800",
   "exit_code": 0,
   "dry_run": false,
   "upstream": {
     "branch": "master",
     "path": "lx-source.js",
-    "blob_sha": "ebdb4da6a0f2d7e6e0c04f25f81ad3605d9a58ce",
+    "blob_sha": "ddec55c1365f9bcbc82c44a0057df35051bce5d3",
     "blob_note": "GitHub contents API 的 sha（即 blob sha）",
-    "head_sha": "bd9cbb7951e46d740db7c77186c9af609bf74471",
-    "version": "9.7.0"
+    "head_sha": "ba4279824a52a41bb25b2c73af91f22a484c5897",
+    "version": "9.9.0"
   },
-  "change_verdict": "上游 ebdb4da6a0f2 → 新产物 9.7.0-r1",
-  "last_good_version": "9.3.3-r1",
-  "last_good_sha256": "45979dda90408c03798f74c6192a897324bc7f0d73cd8c1e8b13e5b8ba87e2d5",
+  "change_verdict": "上游 ddec55c1365f → 新产物 9.9.0-r1",
+  "last_good_version": "9.7.0-r1",
+  "last_good_sha256": "eb1f56c026516f1552b6e2b16f0fab74a3d5cafda43ff16ed1283e876cd62ab0",
   "product": {
     "fixed_filename": "doujs.js"
   },
@@ -22,7 +22,7 @@
       "id": "P1",
       "title": "Unicode 反转义（esbuild ASCII 还原）",
       "kind": "preprocess/unescape_unicode",
-      "decoded": 3850
+      "decoded": 4372
     },
     {
       "id": "A1",
@@ -35,35 +35,35 @@
       "id": "A2",
       "title": "加载时快照宿主形态开关",
       "kind": "replace_block_once",
-      "before_line": 527,
+      "before_line": 553,
       "added_lines": 2
     },
     {
       "id": "A3",
       "title": "inited 上报 actions 收敛为 ['musicUrl']",
       "kind": "replace_block_once",
-      "before_line": 6852,
+      "before_line": 7674,
       "added_lines": -5
     },
     {
       "id": "A4",
       "title": "musicUrl 返回值解包成字符串",
       "kind": "replace_block_once",
-      "before_line": 7151,
+      "before_line": 7979,
       "added_lines": 5
     },
     {
       "id": "A5",
       "title": "关闭脚本内部 600s 自排健康探测",
       "kind": "replace_block_once",
-      "before_line": 7172,
+      "before_line": 8000,
       "added_lines": 3
     },
     {
       "id": "A6",
       "title": "加载日志单行收敛",
       "kind": "regex_replace_once",
-      "before_line": 7171
+      "before_line": 7999
     },
     {
       "id": "A7",
@@ -156,12 +156,12 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 9.7.0-r1"
+      "detail": "doujs @ 9.9.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（明文）",
       "ok": true,
-      "detail": "{\"vm2\": \"3.12.2\", \"result\": \"PASS\", \"checks\": 5, \"failed\": [], \"P4\": \"声明键 15 / 视图键 15，键集一致=true，get 布尔=true，set 翻转还原=true（样本 audius）\"}"
+      "detail": "{\"vm2\": \"3.12.2\", \"result\": \"PASS\", \"checks\": 5, \"failed\": [], \"P4\": \"声明键 19 / 视图键 19，键集一致=true，get 布尔=true，set 翻转还原=true（样本 audius）\"}"
     }
   ],
   "obf_gates": [
@@ -183,7 +183,7 @@
     {
       "name": "G7 混淆产物体检",
       "ok": true,
-      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 775, \"bytes\": 512508, \"blockers\": []}"
+      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 874, \"bytes\": 579297, \"blockers\": []}"
     },
     {
       "name": "G3 协议探针",
@@ -194,7 +194,7 @@
       "name": "G4 冒烟回归",
       "ok": true,
       "kind": "ok",
-      "detail": "用例 67 组 | 跑完 是 | 断言失败 35（已知差异 0 / 混淆豁免 35 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS/SOURCE_TOGGLES 静态解析，运行时行为由其余用例覆盖）"
+      "detail": "用例 67 组 | 跑完 是 | 断言失败 47（已知差异 0 / 混淆豁免 47 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS/SOURCE_TOGGLES 静态解析，运行时行为由其余用例覆盖）"
     },
     {
       "name": "G5 采集闸门",
@@ -204,7 +204,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 9.7.0-r1"
+      "detail": "doujs @ 9.9.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（混淆后）",
@@ -218,18 +218,18 @@
     "stats": {
       "profile": "medium",
       "seed": 20261107,
-      "input_bytes": 393079,
-      "output_bytes": 512508,
-      "ratio": 1.36,
-      "max_line_length": 775,
+      "input_bytes": 441326,
+      "output_bytes": 579297,
+      "ratio": 1.37,
+      "max_line_length": 874,
       "hex": {
         "total": 0,
         "perKb": 0
       },
       "banner_preserved": true,
-      "elapsed_ms": 1132
+      "elapsed_ms": 1361
     }
   },
-  "full_version": "9.7.0-r1",
-  "product_sha256": "eb1f56c026516f1552b6e2b16f0fab74a3d5cafda43ff16ed1283e876cd62ab0"
+  "full_version": "9.9.0-r1",
+  "product_sha256": "db5abd499e9557fe2fe054f592cba1692d5db20654510219d3ad406625227d61"
 }
