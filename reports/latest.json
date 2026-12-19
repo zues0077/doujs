@@ -1,19 +1,19 @@
 {
   "status": "BUILD_OK",
-  "run_at": "2026-12-18 17:33:26 +0800",
+  "run_at": "2026-12-19 17:10:34 +0800",
   "exit_code": 0,
   "dry_run": false,
   "upstream": {
     "branch": "master",
     "path": "lx-source.js",
-    "blob_sha": "ddec55c1365f9bcbc82c44a0057df35051bce5d3",
+    "blob_sha": "667804b333d68d11cf2a74c78b9e27a343c1c53f",
     "blob_note": "GitHub contents API 的 sha（即 blob sha）",
-    "head_sha": "ba4279824a52a41bb25b2c73af91f22a484c5897",
-    "version": "9.9.0"
+    "head_sha": "fd1ed72e1ef782fcef010e7c1fd7c602fd9545a0",
+    "version": "9.11.0"
   },
-  "change_verdict": "上游 ddec55c1365f → 新产物 9.9.0-r1",
-  "last_good_version": "9.7.0-r1",
-  "last_good_sha256": "eb1f56c026516f1552b6e2b16f0fab74a3d5cafda43ff16ed1283e876cd62ab0",
+  "change_verdict": "上游 667804b333d6 → 新产物 9.11.0-r1",
+  "last_good_version": "9.9.0-r1",
+  "last_good_sha256": "db5abd499e9557fe2fe054f592cba1692d5db20654510219d3ad406625227d61",
   "product": {
     "fixed_filename": "doujs.js"
   },
@@ -22,7 +22,7 @@
       "id": "P1",
       "title": "Unicode 反转义（esbuild ASCII 还原）",
       "kind": "preprocess/unescape_unicode",
-      "decoded": 4372
+      "decoded": 4433
     },
     {
       "id": "A1",
@@ -35,35 +35,35 @@
       "id": "A2",
       "title": "加载时快照宿主形态开关",
       "kind": "replace_block_once",
-      "before_line": 553,
+      "before_line": 1027,
       "added_lines": 2
     },
     {
       "id": "A3",
       "title": "inited 上报 actions 收敛为 ['musicUrl']",
       "kind": "replace_block_once",
-      "before_line": 7674,
+      "before_line": 8855,
       "added_lines": -5
     },
     {
       "id": "A4",
       "title": "musicUrl 返回值解包成字符串",
       "kind": "replace_block_once",
-      "before_line": 7979,
+      "before_line": 8991,
       "added_lines": 5
     },
     {
       "id": "A5",
       "title": "关闭脚本内部 600s 自排健康探测",
       "kind": "replace_block_once",
-      "before_line": 8000,
+      "before_line": 9012,
       "added_lines": 3
     },
     {
       "id": "A6",
       "title": "加载日志单行收敛",
       "kind": "regex_replace_once",
-      "before_line": 7999
+      "before_line": 9011
     },
     {
       "id": "A7",
@@ -156,7 +156,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 9.9.0-r1"
+      "detail": "doujs @ 9.11.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（明文）",
@@ -183,7 +183,7 @@
     {
       "name": "G7 混淆产物体检",
       "ok": true,
-      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 874, \"bytes\": 579297, \"blockers\": []}"
+      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 839, \"bytes\": 596763, \"blockers\": []}"
     },
     {
       "name": "G3 协议探针",
@@ -194,7 +194,7 @@
       "name": "G4 冒烟回归",
       "ok": true,
       "kind": "ok",
-      "detail": "用例 67 组 | 跑完 是 | 断言失败 47（已知差异 0 / 混淆豁免 47 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS/SOURCE_TOGGLES 静态解析，运行时行为由其余用例覆盖）"
+      "detail": "用例 67 组 | 跑完 是 | 断言失败 39（已知差异 0 / 混淆豁免 39 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS/SOURCE_TOGGLES 静态解析，运行时行为由其余用例覆盖）"
     },
     {
       "name": "G5 采集闸门",
@@ -204,7 +204,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 9.9.0-r1"
+      "detail": "doujs @ 9.11.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（混淆后）",
@@ -218,18 +218,18 @@
     "stats": {
       "profile": "medium",
       "seed": 20261107,
-      "input_bytes": 441326,
-      "output_bytes": 579297,
-      "ratio": 1.37,
-      "max_line_length": 874,
+      "input_bytes": 456162,
+      "output_bytes": 596763,
+      "ratio": 1.36,
+      "max_line_length": 839,
       "hex": {
         "total": 0,
         "perKb": 0
       },
       "banner_preserved": true,
-      "elapsed_ms": 1361
+      "elapsed_ms": 1911
     }
   },
-  "full_version": "9.9.0-r1",
-  "product_sha256": "db5abd499e9557fe2fe054f592cba1692d5db20654510219d3ad406625227d61"
+  "full_version": "9.11.0-r1",
+  "product_sha256": "353d0045809e0fc50b94e605e596dd4846de15baa3b2c8f02be478dce4d3007f"
 }
