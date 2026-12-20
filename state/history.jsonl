@@ -36,3 +36,4 @@
 {"at":"2026-12-11T19:29:49Z","status":"NO_CHANGE","code":0,"blob":"ebdb4da6a0f2","up_ver":"","ver":"","prod":"","gates":"0/0","obf_gates":"0/0","fail":[],"drifts":0,"run":"49","dry":false}
 {"at":"2026-12-18T09:33:26Z","status":"BUILD_OK","code":0,"blob":"ddec55c1365f","up_ver":"9.9.0","ver":"9.9.0-r1","prod":"db5abd499e95","gates":"7/7","obf_gates":"9/9","fail":[],"drifts":0,"run":"56","dry":false}
 {"at":"2026-12-19T09:10:34Z","status":"BUILD_OK","code":0,"blob":"667804b333d6","up_ver":"9.11.0","ver":"9.11.0-r1","prod":"353d0045809e","gates":"7/7","obf_gates":"9/9","fail":[],"drifts":0,"run":"57","dry":false}
+{"at":"2026-12-20T09:20:20Z","status":"ANCHOR_DRIFT","code":2,"blob":"b7821fd150f5","up_ver":"9.14.0","ver":"9.14.0-r1","prod":"","gates":"0/0","obf_gates":"0/0","fail":[],"drifts":1,"run":"58","dry":false}
