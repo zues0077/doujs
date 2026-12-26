@@ -1,19 +1,19 @@
 {
   "status": "BUILD_OK",
-  "run_at": "2026-12-19 17:10:34 +0800",
+  "run_at": "2026-12-26 15:17:53 +0800",
   "exit_code": 0,
   "dry_run": false,
   "upstream": {
     "branch": "master",
     "path": "lx-source.js",
-    "blob_sha": "667804b333d68d11cf2a74c78b9e27a343c1c53f",
+    "blob_sha": "afc0eeced4c916b71cb7b53032bb0696b96cb844",
     "blob_note": "GitHub contents API 的 sha（即 blob sha）",
-    "head_sha": "fd1ed72e1ef782fcef010e7c1fd7c602fd9545a0",
-    "version": "9.11.0"
+    "head_sha": "1c3ffe2c947d7ceb26347d8c470bd15d65fd542c",
+    "version": "10.14.0"
   },
-  "change_verdict": "上游 667804b333d6 → 新产物 9.11.0-r1",
-  "last_good_version": "9.9.0-r1",
-  "last_good_sha256": "db5abd499e9557fe2fe054f592cba1692d5db20654510219d3ad406625227d61",
+  "change_verdict": "上游 afc0eeced4c9 → 新产物 10.14.0-r1",
+  "last_good_version": "9.11.0-r1",
+  "last_good_sha256": "353d0045809e0fc50b94e605e596dd4846de15baa3b2c8f02be478dce4d3007f",
   "product": {
     "fixed_filename": "doujs.js"
   },
@@ -22,7 +22,7 @@
       "id": "P1",
       "title": "Unicode 反转义（esbuild ASCII 还原）",
       "kind": "preprocess/unescape_unicode",
-      "decoded": 4433
+      "decoded": 6200
     },
     {
       "id": "A1",
@@ -35,35 +35,35 @@
       "id": "A2",
       "title": "加载时快照宿主形态开关",
       "kind": "replace_block_once",
-      "before_line": 1027,
+      "before_line": 863,
       "added_lines": 2
     },
     {
       "id": "A3",
       "title": "inited 上报 actions 收敛为 ['musicUrl']",
       "kind": "replace_block_once",
-      "before_line": 8855,
-      "added_lines": -5
+      "before_line": 10933,
+      "added_lines": 1
     },
     {
       "id": "A4",
       "title": "musicUrl 返回值解包成字符串",
       "kind": "replace_block_once",
-      "before_line": 8991,
+      "before_line": 11114,
       "added_lines": 5
     },
     {
       "id": "A5",
       "title": "关闭脚本内部 600s 自排健康探测",
       "kind": "replace_block_once",
-      "before_line": 9012,
+      "before_line": 11186,
       "added_lines": 3
     },
     {
       "id": "A6",
       "title": "加载日志单行收敛",
       "kind": "regex_replace_once",
-      "before_line": 9011
+      "before_line": 11185
     },
     {
       "id": "A7",
@@ -104,7 +104,7 @@
     {
       "id": "S3",
       "title": "musicUrl 是否还有其它未解包出口",
-      "hits": 0,
+      "hits": 1,
       "max_hits": 1,
       "severity": "warning",
       "why": "当前版本只有 1 处取链出口。若上游新增并行出口且未走 .then 解包，猎手/服务端会重新拿到对象。动态探针会兜住，但静态先提示。"
@@ -156,7 +156,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 9.11.0-r1"
+      "detail": "doujs @ 10.14.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（明文）",
@@ -183,7 +183,7 @@
     {
       "name": "G7 混淆产物体检",
       "ok": true,
-      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 839, \"bytes\": 596763, \"blockers\": []}"
+      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 1042, \"bytes\": 738047, \"blockers\": []}"
     },
     {
       "name": "G3 协议探针",
@@ -194,7 +194,7 @@
       "name": "G4 冒烟回归",
       "ok": true,
       "kind": "ok",
-      "detail": "用例 67 组 | 跑完 是 | 断言失败 39（已知差异 0 / 混淆豁免 39 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS/SOURCE_TOGGLES 静态解析，运行时行为由其余用例覆盖）"
+      "detail": "用例 67 组 | 跑完 是 | 断言失败 5（已知差异 0 / 混淆豁免 5 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS 静态解析，运行时行为由其余用例覆盖）"
     },
     {
       "name": "G5 采集闸门",
@@ -204,7 +204,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 9.11.0-r1"
+      "detail": "doujs @ 10.14.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（混淆后）",
@@ -218,18 +218,18 @@
     "stats": {
       "profile": "medium",
       "seed": 20261107,
-      "input_bytes": 456162,
-      "output_bytes": 596763,
-      "ratio": 1.36,
-      "max_line_length": 839,
+      "input_bytes": 527243,
+      "output_bytes": 738047,
+      "ratio": 1.43,
+      "max_line_length": 1042,
       "hex": {
         "total": 0,
         "perKb": 0
       },
       "banner_preserved": true,
-      "elapsed_ms": 1911
+      "elapsed_ms": 1502
     }
   },
-  "full_version": "9.11.0-r1",
-  "product_sha256": "353d0045809e0fc50b94e605e596dd4846de15baa3b2c8f02be478dce4d3007f"
+  "full_version": "10.14.0-r1",
+  "product_sha256": "39ef95b24331c489083dd19f33785b68280e379bd5d9b0411939a776a3c9e119"
 }
