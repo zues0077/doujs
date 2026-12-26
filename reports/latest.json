@@ -1,6 +1,6 @@
 {
   "status": "BUILD_OK",
-  "run_at": "2026-12-26 15:17:53 +0800",
+  "run_at": "2026-12-26 15:30:43 +0800",
   "exit_code": 0,
   "dry_run": false,
   "upstream": {
@@ -11,9 +11,9 @@
     "head_sha": "1c3ffe2c947d7ceb26347d8c470bd15d65fd542c",
     "version": "10.14.0"
   },
-  "change_verdict": "上游 afc0eeced4c9 → 新产物 10.14.0-r1",
-  "last_good_version": "9.11.0-r1",
-  "last_good_sha256": "353d0045809e0fc50b94e605e596dd4846de15baa3b2c8f02be478dce4d3007f",
+  "change_verdict": "上游 afc0eeced4c9 → 新产物 10.14.0-r2",
+  "last_good_version": "10.14.0-r1",
+  "last_good_sha256": "39ef95b24331c489083dd19f33785b68280e379bd5d9b0411939a776a3c9e119",
   "product": {
     "fixed_filename": "doujs.js"
   },
@@ -77,6 +77,13 @@
       "title": "头部补 @repository 同源标识",
       "kind": "replace_block_once",
       "before_line": 5,
+      "added_lines": 1
+    },
+    {
+      "id": "A9",
+      "title": "取消 reviewAt 复核窗口到期硬过期锁（超期只警告不阻断加载）",
+      "kind": "replace_block_once",
+      "before_line": 9627,
       "added_lines": 1
     }
   ],
@@ -156,7 +163,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 10.14.0-r1"
+      "detail": "doujs @ 10.14.0-r2"
     },
     {
       "name": "G9 vm2 加载验收（明文）",
@@ -183,7 +190,7 @@
     {
       "name": "G7 混淆产物体检",
       "ok": true,
-      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 1042, \"bytes\": 738047, \"blockers\": []}"
+      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 1647, \"bytes\": 738002, \"blockers\": []}"
     },
     {
       "name": "G3 协议探针",
@@ -194,17 +201,17 @@
       "name": "G4 冒烟回归",
       "ok": true,
       "kind": "ok",
-      "detail": "用例 67 组 | 跑完 是 | 断言失败 5（已知差异 0 / 混淆豁免 5 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS 静态解析，运行时行为由其余用例覆盖）"
+      "detail": "用例 67 组 | 跑完 是 | 断言失败 7（已知差异 0 / 混淆豁免 7 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS 静态解析，运行时行为由其余用例覆盖）"
     },
     {
       "name": "G5 采集闸门",
       "ok": true,
-      "detail": "score=8（阈值 4） risk=空（内置简化判定）"
+      "detail": "score=9（阈值 4） risk=空（内置简化判定）"
     },
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 10.14.0-r1"
+      "detail": "doujs @ 10.14.0-r2"
     },
     {
       "name": "G9 vm2 加载验收（混淆后）",
@@ -218,18 +225,18 @@
     "stats": {
       "profile": "medium",
       "seed": 20261107,
-      "input_bytes": 527243,
-      "output_bytes": 738047,
+      "input_bytes": 527425,
+      "output_bytes": 738002,
       "ratio": 1.43,
-      "max_line_length": 1042,
+      "max_line_length": 1647,
       "hex": {
         "total": 0,
         "perKb": 0
       },
       "banner_preserved": true,
-      "elapsed_ms": 1502
+      "elapsed_ms": 2403
     }
   },
-  "full_version": "10.14.0-r1",
-  "product_sha256": "39ef95b24331c489083dd19f33785b68280e379bd5d9b0411939a776a3c9e119"
+  "full_version": "10.14.0-r2",
+  "product_sha256": "601eb7a28e881cb2ffd822513d973ec8c6bacae5dfbb02eb776145acc5459d41"
 }
