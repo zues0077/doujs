@@ -206,6 +206,24 @@
         " * @repository https://github.com/zues0077/doujs",
         " */"
       ]
+    },
+    {
+      "id": "A9",
+      "title": "取消 reviewAt 复核窗口到期硬过期锁（超期只警告不阻断加载）",
+      "kind": "replace_block_once",
+      "severity": "blocking",
+      "why": "上游 10.x 在 src/core/12-provider-contract.js 的 validateProviderContracts(nowMs = Date.now()) 中对每个源的 reviewAt + reviewEveryDays（30/60/90 天）做超期检查，超期即 push 到 errors 并在顶层裸调用处 throw CONTRACT_ERROR（11166 行，位于 send(inited) 之前且无 try/catch），一旦上游停更或 doujs 追新停摆超过 30 天（当前版本最早 2027-01-16 到期），整个自定义源加载即全挂。此处只将「超复核窗口 push error」降级为 console.warn 警告（不推入 errors、不抛异常），保留日期格式非法与未来日期造假校验、其余 Provider Contract 结构校验。若上游重构 checkFresh 导致本锚点 count!=1，将触发 ANCHOR_DRIFT 告警而非静默放行。",
+      "find": [
+        "          if (nowMs - ts > days * 24 * 3600 * 1e3) {",
+        "            errors.push(`${owner}: reviewAt ${reviewAt} 已超复核窗口 ${days} 天，需复核或显式顺延`);",
+        "          }"
+      ],
+      "replace": [
+        "          if (nowMs - ts > days * 24 * 3600 * 1e3) {",
+        "            // 兼容版 A9：复核窗口超期只警告、不阻断脚本加载（防上游停更/追新停摆导致全源定时失效）",
+        "            try { console.warn(`[doujs] ${owner}: reviewAt ${reviewAt} 已超复核窗口 ${days} 天（兼容版仅警告不阻断加载）`); } catch (_) {}",
+        "          }"
+      ]
     }
   ],
   "post_checks": {
@@ -215,10 +233,12 @@
       "\\.then\\(\\(result\\) => \\(result && typeof result === \"object\" && !\\(globalThis\\.__lxSourceConfig",
       "if \\(globalThis\\.__lxSourceConfig && globalThis\\.__lxSourceConfig\\.enableInternalProbe === true\\) startHealthCheck\\(\\);",
       "@version [0-9]+\\.[0-9]+\\.[0-9]+-r[0-9]+",
-      "@repository https://github\\.com/zues0077/doujs"
+      "@repository https://github\\.com/zues0077/doujs",
+      "兼容版仅警告不阻断加载"
     ],
     "must_not": [
       "^\\s*actions\\.push\\(",
+      "已超复核窗口 \\$\\{days\\} 天，需复核或显式顺延",
       "^startHealthCheck\\(\\);",
       "^\\s*return getUrlWithFallback\\([^\\n]*\\.catch\\(err => Promise\\.reject\\(err\\)\\);",
       "new\\s+Proxy\\s*\\("
