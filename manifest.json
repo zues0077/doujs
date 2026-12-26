@@ -1,23 +1,23 @@
 {
   "schema": 2,
   "name": "doujs",
-  "version": "10.14.0-r2",
-  "patch_rev": 2,
-  "built_at": "2026-12-26 15:31:53 +0800",
+  "version": "10.14.0-r3",
+  "patch_rev": 3,
+  "built_at": "2026-12-26 15:47:36 +0800",
   "filename": "doujs.js",
   "upstream": {
     "branch": "master",
     "path": "lx-source.js",
-    "blob_sha": "afc0eeced4c916b71cb7b53032bb0696b96cb844",
+    "blob_sha": "759423254a1a6b09876e64b66da0de388c63e7c4",
     "version": "10.14.0",
-    "head_sha": "1c3ffe2c947d7ceb26347d8c470bd15d65fd542c"
+    "head_sha": "2985137b07fb7a252af8172ce8f49692d56c94d7"
   },
   "product": {
-    "sha256": "601eb7a28e881cb2ffd822513d973ec8c6bacae5dfbb02eb776145acc5459d41",
-    "bytes": 738002,
+    "sha256": "8fc4db7c32de408c86796ea477ca1b6285c2dd84c3fb3640de2ea15824e99537",
+    "bytes": 740870,
     "obfuscated": true,
-    "plain_sha256": "e7b36cccc6ad2ec2f0feea1b675d5d120b52d4757a2d77a1bd197587ba907287",
-    "plain_bytes": 527425
+    "plain_sha256": "e186246db3e2e199acf7f3463d63e418e7c59bc318a3747f5d8442e2141a79a2",
+    "plain_bytes": 529262
   },
   "obfuscation": {
     "profile": "medium",
@@ -25,8 +25,8 @@
     "stats": {
       "profile": "medium",
       "seed": 20261107,
-      "input_bytes": 527425,
-      "output_bytes": 738002,
+      "input_bytes": 529262,
+      "output_bytes": 740870,
       "ratio": 1.43,
       "max_line_length": 1647,
       "hex": {
@@ -34,7 +34,7 @@
         "perKb": 0
       },
       "banner_preserved": true,
-      "elapsed_ms": 2403
+      "elapsed_ms": 1928
     }
   },
   "download": {
