@@ -65,6 +65,7 @@ jobs:
         env:
           UP_REPO: ${{ vars.UPSTREAM_REPO }}
           UP_BRANCH: ${{ vars.UPSTREAM_BRANCH || 'master' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$UP_REPO" ]; then
             echo "::error::未配置仓库 Variable UPSTREAM_REPO（Settings → Secrets and variables → Actions → Variables）"
@@ -94,8 +95,46 @@ jobs:
             ls -la /tmp/upstream/scripts/
           else
             echo "上游无 scripts/ 目录（HTTP $HTTP），按无额外依赖处理"
-            rmdir /tmp/upstream/scripts 2>/dev/null || true
           fi
+          # 上游 10.0.0 起冒烟用例新增 require(__dirname/../src/providers/generated.js)。
+          # 递归枚举上游 src/ 下的 .js 供给到 /tmp/upstream/scripts/src/（gate.py 会把 scripts/src 映射到临时根 tmp/src）。
+          # 没有 src/ 目录时静默跳过。
+          python3 - <<'PYEOF'
+          import json, os, urllib.request
+          up = os.environ.get('UP_REPO', '')
+          br = os.environ.get('UP_BRANCH', 'master')
+          token = os.environ.get('GITHUB_TOKEN', '')
+          out_root = '/tmp/upstream/scripts'
+          os.makedirs(out_root, exist_ok=True)
+          hdr = {'User-Agent': 'doujs-fetch', **({'Authorization': 'Bearer ' + token} if token else {})}
+
+          def list_dir(sub):
+              req = urllib.request.Request(f'https://api.github.com/repos/{up}/contents/{sub}?ref={br}', headers=hdr)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      d = json.loads(r.read().decode())
+                  return d if isinstance(d, list) else []
+              except Exception:
+                  return []
+
+          count = 0
+          def walk(sub, depth=0):
+              global count
+              if depth > 4:
+                  return
+              for it in list_dir(sub):
+                  p = it.get('path', '')
+                  if it.get('type') == 'file' and str(it.get('name', '')).endswith('.js'):
+                      dest = os.path.join(out_root, p)
+                      os.makedirs(os.path.dirname(dest), exist_ok=True)
+                      urllib.request.urlretrieve(f'https://raw.githubusercontent.com/{up}/{br}/{p}', dest)
+                      count += 1
+                  elif it.get('type') == 'dir':
+                      walk(p, depth + 1)
+
+          walk('src')
+          print(f'上游 src/ 依赖：{count} 个文件（供给至 {out_root}/src/）')
+          PYEOF
 
       - name: 运行流水线（明文门禁 → 混淆 → 混淆后复验）
         id: pipe

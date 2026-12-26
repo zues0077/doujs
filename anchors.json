@@ -73,24 +73,16 @@
       "title": "inited 上报 actions 收敛为 ['musicUrl']",
       "kind": "replace_block_once",
       "severity": "blocking",
-      "why": "官方协议规定非 local 平台 actions 固定 ['musicUrl']；health/toggle/probe/config/trend 与 wy/kw 的 lyric/pic 是 fork App 私有扩展，严格宿主会过滤或判初始化失败。处理分支保留，只不再对外声明。8.15.0 上游在原 v4/v8 扩展之外又新增了 probeSource/reportPlayback/healthEvents/exportHealthState/restoreHealthState/forceQualityProbe 六组私有 action，find 块同步扩到 11 行（缩进 8 格，位于 Object.keys(PLATFORM_QUALITIES).forEach 内）。",
+      "why": "官方协议规定非 local 平台 actions 固定 ['musicUrl']；health/toggle/probe/config/trend 与 wy/kw 的 lyric/pic 是 fork App 私有扩展，严格宿主会过滤或判初始化失败。处理分支保留，只不再对外声明。10.14.0 上游把原先 Object.keys(PLATFORM_QUALITIES).forEach 内的内联拼接重构进 src/core/41-source-config.js 的 actionsForPlatform(platform) 函数：const actions = ['musicUrl'] + wy/kw push + for (const a of BASE_ACTIONS) 循环追加（缩进 8 格），此处整块替换为固定返回 actions=['musicUrl']（保留外层 return actions 语句，兼容 post_checks 哨兵）。",
       "find": [
         "        const actions = [\"musicUrl\"];",
         "        if (platform === \"wy\") actions.push(\"lyric\", \"pic\");",
         "        else if (platform === \"kw\") actions.push(\"pic\");",
-        "        actions.push(\"health\");",
-        "        actions.push(\"toggle\", \"probe\", \"probeSource\");",
-        "        actions.push(\"reportPlayback\");",
-        "        actions.push(\"config\");",
-        "        actions.push(\"trend\");",
-        "        actions.push(\"healthEvents\");",
-        "        actions.push(\"exportHealthState\", \"restoreHealthState\");",
-        "        actions.push(\"forceQualityProbe\");"
+        "        for (const a of BASE_ACTIONS) if (a !== \"musicUrl\" && !actions.includes(a)) actions.push(a);"
       ],
       "replace": [
         "        // 宿主 兼容版：官方协议规定非 local 源 actions 固定 ['musicUrl']。",
-        "        // health/toggle/probe/config/trend 及 8.15 新增的 probeSource/reportPlayback/",
-        "        // healthEvents/exportHealthState/restoreHealthState/forceQualityProbe 全部是",
+        "        // BASE_ACTIONS 中的 health/toggle/probe/config/trend 及 wy/kw lyric/pic 均为",
         "        // fork App 私有扩展，声明后会被严格宿主过滤/判失败。处理分支保留（不影响取链），",
         "        // 仅不再对外声明。",
         "        const actions = [\"musicUrl\"];"

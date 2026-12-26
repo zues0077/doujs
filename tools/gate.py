@@ -207,7 +207,13 @@ def g4_smoke(product: Path, smoke_test: Path | None, root: Path,
             patched, stripped = _neutralize_static_scan_cases(patched)
         (tmp / "test" / "smoke.cjs").write_text(patched, encoding="utf-8")
         if smoke_data and Path(smoke_data).is_dir():
-            shutil.copytree(smoke_data, tmp / "scripts")
+            sd = Path(smoke_data)
+            # 10.0.0 起用例新增 require('../src/providers/generated.js')。
+            # 约定：若 smoke_data 下附带 src/ 子目录，则拷到临时根 tmp/src（而非 tmp/scripts/src）；
+            # CI 取材时把上游 src/ 放进 scripts/src/ 一并传入，--smoke-data 参数无需变更。
+            shutil.copytree(sd, tmp / "scripts", ignore=shutil.ignore_patterns("src"))
+            if (sd / "src").is_dir():
+                shutil.copytree(sd / "src", tmp / "src", dirs_exist_ok=True)
         code, out, err = _run([NODE, str(tmp / "test" / "smoke.cjs")], cwd=tmp, timeout=300)
 
     case_count = len(re.findall(r"^\[T\d+\]", out, re.MULTILINE))
