@@ -3,20 +3,20 @@
   "upstream": {
     "branch": "master",
     "path": "lx-source.js",
-    "blob_sha": "4da6cbe0179e3c07ba36bf3b2713dd184353ae20",
-    "version": "10.17.0",
-    "head_sha": "c7b9b0962e8eb38ae679fb30fa89aeb651497200"
+    "blob_sha": "26aad0085cbccf1e3b17b0d74b774df316593c15",
+    "version": "10.18.0",
+    "head_sha": "5613edee8e1844aff6082f26405a355678c76269"
   },
   "patch_rev": 1,
-  "full_version": "10.17.0-r1",
+  "full_version": "10.18.0-r1",
   "product": {
-    "sha256": "d37fe1144667a54d4f9e3c8347c174e815324492d7a469fcc0a137a1014c3359",
-    "bytes": 774551,
+    "sha256": "274e8da39b50ca6b55d31bdcf5dc62bdda25612ec3f939641cf369af9049a918",
+    "bytes": 773753,
     "obfuscated": true,
-    "plain_sha256": "d80ca67d24f273a351104c8cd802ce3c1457e8d7e62e88dcd7fc35c7d1c4ab99",
-    "plain_bytes": 553300
+    "plain_sha256": "e574624dd860cc32e4945b1bb751c7e618ae9faeb41831e3a3a449b32c62b5ea",
+    "plain_bytes": 553793
   },
-  "built_at": "2026-12-31 18:52:10 +0800",
+  "built_at": "2027-01-01 19:01:44 +0800",
   "anchors": [
     "A1",
     "A2",

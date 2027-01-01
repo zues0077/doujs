@@ -1,19 +1,19 @@
 {
   "status": "BUILD_OK",
-  "run_at": "2026-12-31 18:51:01 +0800",
+  "run_at": "2027-01-01 19:00:34 +0800",
   "exit_code": 0,
   "dry_run": false,
   "upstream": {
     "branch": "master",
     "path": "lx-source.js",
-    "blob_sha": "4da6cbe0179e3c07ba36bf3b2713dd184353ae20",
+    "blob_sha": "26aad0085cbccf1e3b17b0d74b774df316593c15",
     "blob_note": "GitHub contents API 的 sha（即 blob sha）",
-    "head_sha": "c7b9b0962e8eb38ae679fb30fa89aeb651497200",
-    "version": "10.17.0"
+    "head_sha": "5613edee8e1844aff6082f26405a355678c76269",
+    "version": "10.18.0"
   },
-  "change_verdict": "上游 4da6cbe0179e → 新产物 10.17.0-r1",
-  "last_good_version": "10.16.0-r1",
-  "last_good_sha256": "7cf845301f28661a2ffc92f52d2bdf0cc5835cdee428fc22292cd84517902180",
+  "change_verdict": "上游 26aad0085cbc → 新产物 10.18.0-r1",
+  "last_good_version": "10.17.0-r1",
+  "last_good_sha256": "d37fe1144667a54d4f9e3c8347c174e815324492d7a469fcc0a137a1014c3359",
   "product": {
     "fixed_filename": "doujs.js"
   },
@@ -22,7 +22,7 @@
       "id": "P1",
       "title": "Unicode 反转义（esbuild ASCII 还原）",
       "kind": "preprocess/unescape_unicode",
-      "decoded": 6574
+      "decoded": 6623
     },
     {
       "id": "A1",
@@ -42,28 +42,28 @@
       "id": "A3",
       "title": "inited 上报 actions 收敛为 ['musicUrl']",
       "kind": "replace_block_once",
-      "before_line": 11422,
+      "before_line": 11430,
       "added_lines": 1
     },
     {
       "id": "A4",
       "title": "musicUrl 返回值解包成字符串",
       "kind": "replace_block_once",
-      "before_line": 11603,
+      "before_line": 11611,
       "added_lines": 5
     },
     {
       "id": "A5",
       "title": "关闭脚本内部 600s 自排健康探测",
       "kind": "replace_block_once",
-      "before_line": 11675,
+      "before_line": 11683,
       "added_lines": 3
     },
     {
       "id": "A6",
       "title": "加载日志单行收敛",
       "kind": "regex_replace_once",
-      "before_line": 11674
+      "before_line": 11682
     },
     {
       "id": "A7",
@@ -83,7 +83,7 @@
       "id": "A9",
       "title": "取消 reviewAt 复核窗口到期硬过期锁（超期只警告不阻断加载）",
       "kind": "replace_block_once",
-      "before_line": 10116,
+      "before_line": 10124,
       "added_lines": 1
     }
   ],
@@ -163,7 +163,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 10.17.0-r1"
+      "detail": "doujs @ 10.18.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（明文）",
@@ -190,7 +190,7 @@
     {
       "name": "G7 混淆产物体检",
       "ok": true,
-      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 1647, \"bytes\": 774551, \"blockers\": []}"
+      "detail": "{\"verdict\": \"PASS\", \"risk\": \"skipped\", \"score\": null, \"server\": \"skipped\", \"maxLine\": 1647, \"bytes\": 773753, \"blockers\": []}"
     },
     {
       "name": "G3 协议探针",
@@ -201,7 +201,7 @@
       "name": "G4 冒烟回归",
       "ok": true,
       "kind": "ok",
-      "detail": "用例 67 组 | 跑完 是 | 断言失败 4（已知差异 0 / 混淆豁免 4 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS 静态解析，运行时行为由其余用例覆盖）"
+      "detail": "用例 67 组 | 跑完 是 | 断言失败 7（已知差异 0 / 混淆豁免 7 / 未知 0） | 中和 3 个静态源码扫描用例（try/catch 包裹，共享声明保留；静态断言在混淆产物上预期失败，明文门禁已全量把关） | 混淆豁免（ENDPOINTS 静态解析，运行时行为由其余用例覆盖）"
     },
     {
       "name": "G5 采集闸门",
@@ -211,7 +211,7 @@
     {
       "name": "G6 版本一致",
       "ok": true,
-      "detail": "doujs @ 10.17.0-r1"
+      "detail": "doujs @ 10.18.0-r1"
     },
     {
       "name": "G9 vm2 加载验收（混淆后）",
@@ -225,8 +225,8 @@
     "stats": {
       "profile": "medium",
       "seed": 20261107,
-      "input_bytes": 553300,
-      "output_bytes": 774551,
+      "input_bytes": 553793,
+      "output_bytes": 773753,
       "ratio": 1.43,
       "max_line_length": 1647,
       "hex": {
@@ -234,9 +234,9 @@
         "perKb": 0
       },
       "banner_preserved": true,
-      "elapsed_ms": 1963
+      "elapsed_ms": 2360
     }
   },
-  "full_version": "10.17.0-r1",
-  "product_sha256": "d37fe1144667a54d4f9e3c8347c174e815324492d7a469fcc0a137a1014c3359"
+  "full_version": "10.18.0-r1",
+  "product_sha256": "274e8da39b50ca6b55d31bdcf5dc62bdda25612ec3f939641cf369af9049a918"
 }
